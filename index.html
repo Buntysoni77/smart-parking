@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Parking — Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div>
+        <h1>Efficient Parking Solutions for the Modern World</h1>
+        <p class="lead">Don’t search for parking, let parking search for you.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="badge" id="slotsBadge">Slots: 5</div>
+        <div style="height:6px"></div>
+        <div style="font-size:12px; color:var(--muted)">Try "KA01", "MH11" sample plates</div>
+      </div>
+    </header>
+
+    <!--Controls column -->
+    <aside class="card">
+      <div style="font-weight:700; margin-bottom:8px">Controls</div>
+
+      <div class="controls">
+        <label>
+          Max slots
+          <input id="maxSlots" type="number" min="1" max="20" value="5" />
+        </label>
+
+        <label>
+          Car/Bike number
+          <input id="carInput" type="text" placeholder="e.g. KA01, MH11" />
+        </label>
+
+        <div class="row">
+          <button id="parkBtn">Park</button>
+          <button id="removeBtn" class="ghost">Remove</button>
+        </div>
+
+        <div class="row">
+          <button id="findBtn" class="small ghost">Find</button>
+          <button id="clearBtn" class="small ghost">Clear All</button>
+        </div>
+
+        <div class="info">
+          <div class="badge">Parked: <span id="parkedCount">0</span></div>
+          <div class="badge">Queue: <span id="queueCount">0</span></div>
+          <div class="badge">Map entries: <span id="mapCount">0</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Visual / status column -->
+    <main class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-weight:700">Parking Slots (Stack — top is last parked)</div>
+        <div style="font-size:13px; color:var(--muted)">Top = newest</div>
+      </div>
+
+      <div class="visual" id="visualArea" style="margin-top:12px">
+        <div class="slot-stack" id="slotStack" aria-live="polite"></div>
+        <div class="queue-list" id="queueList" aria-live="polite">
+          <div style="font-weight:700; margin-bottom:8px">Waiting Queue</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <input id="searchInput" type="text" placeholder="Search car plate (find)" style="flex:1" />
+        <button id="searchBtn" class="small">Search</button>
+      </div>
+
+      <div id="log" class="log">
+        <div style="font-weight:600; margin-bottom:6px">Activity</div>
+      </div>
+    </main>
+
+    <footer>
+      SmartPark — Making Parking Smarter, Greener & Easier  
+📞 Contact: support@smartpark.com | 🌐 www.smartpark.com  
+© 2025 SmartPark Technologies. Built with ❤️ for Smart Cities.
+
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
